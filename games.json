@@ -1,0 +1,39 @@
+[
+  {
+    "key": "start", "name": "小羊起跑",
+    "text": "五盞紅燈全滅就點，幫 Kimi 從第 6 位搶下 P1。", "time": "一場約 10 秒",
+    "img": "img/start.jpg", "alt": "五盞紅燈亮起，小羊車手在起跑格等待",
+    "url": "/kimi-start/", "preview": "https://claude.ai/artifact/RTi5gHzcSwKd6FsUXMqpec",
+    "mine": { "store": "kimi-start", "unit": "秒", "divide": 1000 },
+    "sheet": {
+      "cols": [
+        { "k": "p", "name": "名次", "min": 1, "max": 20 },
+        { "k": "ms", "name": "反應秒數", "min": 100, "max": 9999, "divide": 1000, "blank": true },
+        { "k": "jump", "name": "偷跑", "yes": true }
+      ],
+      "best": ["反應秒數", "MIN"]
+    }
+  },
+  {
+    "key": "grow", "name": "小羊長大了",
+    "text": "把一樣的 Kimi 合在一起，從小小孩養成世界冠軍。", "time": "一局約 5 分鐘",
+    "img": "img/grow.jpg", "alt": "箱子裡堆著印有 Kimi 照片的輪胎",
+    "url": "/kimi-grow/", "preview": "https://claude.ai/artifact/PNw8czmFjSHVbw4Fem9wVV",
+    "mine": { "store": "kimi-merge", "unit": "分" },
+    "sheet": {
+      "cols": [
+        { "k": "score", "name": "分數", "min": 0, "max": 99999 },
+        { "k": "lv", "name": "養到", "list": ["小小孩 Kimi", "卡丁車小將", "西裝小紳士", "蒙札 F4 冠軍", "F2 新星", "F1 新人", "中國站冠軍", "蒙札主場冠軍", "墨西哥封王", "世界冠軍"] },
+        { "k": "drops", "name": "丟了幾顆", "min": 0, "max": 9999 },
+        { "k": "end", "name": "玩到結束", "yes": true }
+      ],
+      "best": ["分數", "MAX"]
+    }
+  },
+  {
+    "key": "quiz", "name": "Kimi 知識王",
+    "text": "23 題冷知識，測測你有多懂最年輕的世界冠軍。", "time": "一輪約 10 分鐘",
+    "img": "img/quiz.jpg", "alt": "四個彩色答案選項與大大的 12",
+    "url": "/kimi-quiz-2026/", "preview": "https://gokimi12.github.io/kimi-quiz-2026/"
+  }
+]
