@@ -70,10 +70,11 @@ const PLAYS=(()=>{const U='https://script.google.com/macros/s/AKfycbzb8z_Wo0l4MR
 const live=/github\.io$/.test(location.hostname);
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}').best||0}catch(e){return 0}};
 const X=v=>String(v??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
-fetch('games.json').then(r=>r.json()).then(L=>{
-document.getElementById('games').innerHTML=L.map(g=>{const m=g.mine,b=m&&get(m.store),best=b&&(m.divide?(b/m.divide).toFixed(3):b)+' '+m.unit;
+const sub={}; // 清單裡有 in 的是某款遊戲的另一關，不另外放卡片，次數加在一起
+fetch('games.json').then(r=>r.json()).then(L=>{for(const g of L)if(g.in)sub[g.in]=(sub[g.in]||[]).concat(g.key);
+document.getElementById('games').innerHTML=L.filter(g=>!g.in).map(g=>{const m=g.mine,b=m&&get(m.store),best=b&&(m.divide?(b/m.divide).toFixed(3):b)+' '+m.unit;
  return `<a class="g" href="${X(live?g.url:g.preview||g.url)}"><img src="${X(g.img)}" alt="${X(g.alt)}" width="960" height="600"><div><h2>${X(g.name)}</h2><p>${X(g.text)}</p><small>${X(g.time)}<i data-k="${X(g.key)}"></i>${best?`<br>你的最佳 <b>${X(best)}</b>`:''}</small><span>開始玩</span></div></a>`}).join('')+'<section id="soon"><i aria-hidden="true">?</i><div><h2>下一款準備中</h2><p>休賽季還長，小羊還在練習。</p></div></section>';
-return PLAYS.ready}).then(j=>{if(!j)return;const f=n=>(+n||0).toLocaleString();const t=document.getElementById('total');t.textContent='大家一共玩了 '+f(j.total)+' 次';t.hidden=false;document.querySelectorAll('[data-k]').forEach(e=>{if(+j[e.dataset.k])e.textContent='，已玩 '+f(j[e.dataset.k])+' 次'})}).catch(()=>{document.getElementById('games').innerHTML='<p>遊戲清單沒有載入，請重新整理。</p>'});
+return PLAYS.ready}).then(j=>{if(!j)return;const f=n=>(+n||0).toLocaleString();const t=document.getElementById('total');t.textContent='大家一共玩了 '+f(j.total)+' 次';t.hidden=false;document.querySelectorAll('[data-k]').forEach(e=>{const n=[e.dataset.k,...(sub[e.dataset.k]||[])].reduce((t,k)=>t+(+j[k]||0),0);if(n)e.textContent='，已玩 '+f(n)+' 次'})}).catch(()=>{document.getElementById('games').innerHTML='<p>遊戲清單沒有載入，請重新整理。</p>'});
 }
 </script>
 </body>

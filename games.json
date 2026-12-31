@@ -16,7 +16,7 @@
   },
   {
     "key": "grow", "name": "小羊長大了",
-    "text": "把一樣的 Kimi 合在一起，從小小孩養成世界冠軍。", "time": "一局約 5 分鐘",
+    "text": "把一樣的 Kimi 合在一起，從小小孩養成世界冠軍。還有 12 層的困難關卡。", "time": "兩個關卡，一局 5 分鐘起",
     "img": "img/grow.jpg", "alt": "箱子裡堆著印有 Kimi 照片的輪胎",
     "url": "/kimi-grow/", "preview": "https://claude.ai/artifact/PNw8czmFjSHVbw4Fem9wVV",
     "mine": { "store": "kimi-merge", "unit": "分" },
@@ -24,6 +24,18 @@
       "cols": [
         { "k": "score", "name": "分數", "min": 0, "max": 99999 },
         { "k": "lv", "name": "養到", "list": ["小小孩 Kimi", "卡丁車小將", "西裝小紳士", "F4 總冠軍", "F2 新星", "F1 新人", "中國站冠軍", "蒙札主場冠軍", "墨西哥封王", "世界冠軍"] },
+        { "k": "drops", "name": "丟了幾顆", "min": 0, "max": 9999 },
+        { "k": "end", "name": "玩到結束", "yes": true }
+      ],
+      "best": ["分數", "MAX"]
+    }
+  },
+  {
+    "key": "grow12", "in": "grow", "name": "小羊長大了 冠軍賽季篇",
+    "sheet": {
+      "cols": [
+        { "k": "score", "name": "分數", "min": 0, "max": 99999 },
+        { "k": "lv", "name": "拿到", "list": ["上海 F1 首勝", "鈴鹿第二勝", "邁阿密第三勝", "蒙特婁第四勝", "摩納哥第五勝", "斯帕第六勝", "蒙札第七勝", "馬德里第八勝", "奧斯丁第九勝", "墨西哥封王", "卡達第十勝", "世界冠軍獎盃"] },
         { "k": "drops", "name": "丟了幾顆", "min": 0, "max": 9999 },
         { "k": "end", "name": "玩到結束", "yes": true }
       ],
