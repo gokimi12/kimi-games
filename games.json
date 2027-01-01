@@ -15,6 +15,22 @@
     }
   },
   {
+    "key": "pit", "name": "小羊進站",
+    "text": "幫 12 號賽車換四顆輪胎，看你是世界冠軍車隊還是路邊輪胎行。", "time": "一場不到半分鐘",
+    "img": "img/pit.jpg", "alt": "從上方看的維修站，小羊坐在賽車裡等著換輪胎",
+    "url": "/kimi-pit/", "preview": "https://claude.ai/artifact/7Va4HXRdKz5uKo3cuWmUo3",
+    "mine": { "store": "kimi-pit", "unit": "秒", "divide": 1000 },
+    "sheet": {
+      "cols": [
+        { "k": "ms", "name": "秒數", "min": 500, "max": 600000, "divide": 1000 },
+        { "k": "lv", "name": "稱號", "list": ["世界冠軍車隊", "分站冠軍車隊", "頒獎台車隊", "積分區車隊", "中段班車隊", "路邊輪胎行", "小羊想自己下車換"] },
+        { "k": "wrong", "name": "拿錯輪胎", "min": 0, "max": 99 },
+        { "k": "miss", "name": "鎖歪", "min": 0, "max": 99 }
+      ],
+      "best": ["秒數", "MIN"]
+    }
+  },
+  {
     "key": "grow", "name": "小羊長大了",
     "text": "把一樣的 Kimi 合在一起，從小小孩養成世界冠軍。還有 12 層的困難關卡。", "time": "兩個關卡，一局 5 分鐘起",
     "img": "img/grow.jpg", "alt": "箱子裡堆著印有 Kimi 照片的輪胎",
