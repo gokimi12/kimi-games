@@ -43,6 +43,17 @@
     }
   },
   {
+    "key": "type", "name": "你是哪一站的 Kimi",
+    "text": "8 題生活選擇題，測出你是哪一站的 Kimi。不懂 F1 也能玩。", "time": "一次約 1 分鐘",
+    "img": "img/type.jpg", "alt": "三張測驗結果通行證，上面有 Kimi 的照片",
+    "url": "/kimi-type/", "preview": "https://claude.ai/artifact/8VZCkexdJj1Gb8ix63tJcd",
+    "sheet": {
+      "cols": [
+        { "k": "lv", "name": "測出", "list": ["上海", "鈴鹿", "邁阿密", "蒙特婁", "摩納哥", "斯帕", "蒙札", "馬德里", "奧斯丁", "墨西哥", "卡達", "頒獎典禮"] }
+      ]
+    }
+  },
+  {
     "key": "quiz", "name": "Kimi 知識王",
     "text": "23 題冷知識，測測你有多懂最年輕的世界冠軍。", "time": "一輪約 10 分鐘",
     "img": "img/quiz.jpg", "alt": "四個彩色答案選項與大大的 12",
