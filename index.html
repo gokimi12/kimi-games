@@ -49,8 +49,18 @@ main{max-width:900px;margin:0 auto;padding:clamp(20px,3vw,36px) max(16px,3vw) 12
 @media(min-width:861px){#soon:nth-child(even){grid-column:auto}}
 #soon h2{margin:0;font-size:19px;line-height:1.4}#soon p{margin:0;color:#c6dbe6}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);max-width:560px}}
+#rank{max-width:900px;margin:0 auto;padding:12px max(16px,3vw) 8px}
+#rank h2{margin:0 0 4px;font-size:26px;font-weight:900;line-height:1.3}#rank>p{margin:0 0 14px;color:#c6dbe6}
+#rk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}#rk:has(section:only-child){grid-template-columns:minmax(0,1fr)}
+#rk section{background:var(--navy);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px}
+#rk h3{margin:0 0 8px;font-size:18px;font-weight:700}#rk h3 small{display:block;font-weight:500;font-size:15px;color:var(--ice)}#rk h4{margin:14px 0 6px;font-size:16px;font-weight:700;color:var(--gold)}#rk ol{margin:0;padding:0;list-style:none}
+#rk li{display:flex;align-items:center;gap:12px;height:34px;padding:0 10px;border-radius:8px}#rk li:nth-child(odd){background:rgba(7,23,37,.45)}
+#rk b{width:22px;text-align:center;color:var(--ice);font-family:"Titillium Web",sans-serif}#rk li:first-child b{color:var(--gold)}#rk li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rk em{font:700 16px "Titillium Web","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+#rk p{margin:10px 0 0;font-size:15px;color:#c6dbe6}#rk .ev{color:var(--gold)}
+@media(max-width:860px){#rank{max-width:560px}#rk{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="games"></main>
+<div id="rank" hidden><h2>排行榜</h2><p>玩出前十名就能留暱稱。計時圈每週比一站，前十名照 F1 給分，16 站總分最高的就是小羊世界冠軍。</p><div id="rk"></div></div>
 
 <style>
 footer{max-width:1160px;margin:0 auto;padding:20px max(16px,3vw) 40px;font-size:14px;color:#a9c3d1}
@@ -59,22 +69,28 @@ footer p{margin:0 0 6px}footer a{color:var(--ice);text-underline-offset:3px}
 <footer>
   <p>由 <a href="https://www.threads.net/@gokimi12">@gokimi12</a> 製作，給喜歡 Kimi 的人玩玩解悶。</p>
   <p>粉絲自製、非官方、不營利，與 Kimi Antonelli 本人、所屬車隊及 F1 官方無關。</p>
-  <p>遊戲會匿名記錄遊玩次數與成績，不會記錄你是誰。</p>
+  <p>遊戲會匿名記錄遊玩次數與成績。只有你自己留在排行榜的暱稱會公開，想拿掉可以私訊我。</p>
 </footer>
 <script>
 {
 /* 遊戲清單在 games.json，新增遊戲改那個檔就好；試算表也讀同一份 */
 /* 遊玩次數：試算表程式更新後才會啟用；只送出次數與成績，不含個人資料 */
-const PLAYS=(()=>{const U='https://script.google.com/macros/s/AKfycbzb8z_Wo0l4MR7bzrWWejd3O5-RxiC4q_YQ2m--mZllL7AVqyRvVlu5O5N80PjD6OQp/exec',live=/(^|\.)github\.io$/.test(location.hostname);let ok=false;
+const API='https://script.google.com/macros/s/AKfycbzb8z_Wo0l4MR7bzrWWejd3O5-RxiC4q_YQ2m--mZllL7AVqyRvVlu5O5N80PjD6OQp/exec';
+const PLAYS=(()=>{const U=API,live=/(^|\.)github\.io$/.test(location.hostname);let ok=false;
  const ready=live?fetch(U).then(r=>r.json()).then(j=>(ok=!!j&&j.ok===1)?j:null).catch(()=>null):Promise.resolve(null);
  return{ready,send:d=>ready.then(()=>{if(ok)fetch(U,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),keepalive:true}).catch(()=>{})})}})();
 const live=/github\.io$/.test(location.hostname);
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}').best||0}catch(e){return 0}};
 const X=v=>String(v??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
+/* 排行榜：清單裡有 board 的遊戲才有，讀不到就整區不顯示 */
+function ranks(G){if(!live||!G.length)return;Promise.all(G.map(g=>fetch(API+'?board='+g.key).then(r=>r.json()).catch(()=>null))).then(a=>{
+ const at=document.getElementById('rk');a.forEach((j,n)=>{if(!j||j.ok!==1||!Array.isArray(j.top))return;const b=G[n].board,f=v=>(b.divide?(+v).toFixed(3):v)+' '+b.unit;
+  at.insertAdjacentHTML('beforeend',`<section><h3>${X(b.label)}${b.names&&j.n>=0?`<small>${X('第 '+(Math.floor(j.n/16)+1)+' 季第 '+(j.n%16+1)+' 站，'+b.names[j.n%b.names.length]+(j.n%(b.names.length*2)>=b.names.length?' 翻轉版':''))}</small>`:''}</h3>${j.top.length?'<ol>'+j.top.map((r,i)=>`<li><b>${i+1}</b><span>${X(r[0])}</span><em>${X(f(r[1]))}</em></li>`).join('')+'</ol>':'<p>還沒有人上榜，第一名等你來拿。</p>'}${j.prev?`<p class="ev">上一站冠軍：${X(j.prev[0])}，${X(f(j.prev[1]))}</p>`:j.ever?`<p class="ev">歷史最佳：${X(j.ever[0])}，${X(f(j.ever[1]))}</p>`:''}${j.season&&j.season.length?`<h4>年度積分前三</h4><ol>${j.season.slice(0,3).map((r,i)=>`<li><b>${i+1}</b><span>${X(r[0])}</span><em>${+r[1]} 分</em></li>`).join('')}</ol>`:''}${j.champ?`<p class="ev">上一季小羊世界冠軍：${X(j.champ[0])}</p>`:''}</section>`)});
+ document.getElementById('rank').hidden=!at.children.length})}
 const sub={}; // 清單裡有 in 的是某款遊戲的另一關，不另外放卡片，次數加在一起
-fetch('games.json').then(r=>r.json()).then(L=>{for(const g of L)if(g.in)sub[g.in]=(sub[g.in]||[]).concat(g.key);
-document.getElementById('games').innerHTML=L.filter(g=>!g.in).map(g=>{const m=g.mine,b=m&&get(m.store),best=b&&(m.divide?(b/m.divide).toFixed(3):b)+' '+m.unit;
- return `<a class="g" href="${X(live?g.url:g.preview||g.url)}"><img src="${X(g.img)}" alt="${X(g.alt)}" width="960" height="600"><div><h2>${X(g.name)}</h2><p>${X(g.text)}</p><small>${X(g.time)}<i data-k="${X(g.key)}"></i>${best?`<br>你的最佳 <b>${X(best)}</b>`:''}</small><span>開始玩</span></div></a>`}).join('')+'<section id="soon"><i aria-hidden="true">?</i><div><h2>下一款準備中</h2><p>休賽季還長，小羊還在練習。</p></div></section>';
+fetch('games.json').then(r=>r.json()).then(L=>{ranks(L.filter(g=>g.board));for(const g of L)if(g.in)sub[g.in]=(sub[g.in]||[]).concat(g.key);
+document.getElementById('games').innerHTML=L.filter(g=>!g.in).map(g=>{const m=g.mine,b=m&&get(m.store),best=b&&(m.divide?(b/m.divide).toFixed(3):b)+(m.word?'':' ')+m.unit;
+ return `<a class="g" href="${X(live?g.url:g.preview||g.url)}"><img src="${X(g.img)}" alt="${X(g.alt)}" width="960" height="600"><div><h2>${X(g.name)}</h2><p>${X(g.text)}</p><small>${X(g.time)}<i data-k="${X(g.key)}"></i>${best?`<br>${X(m.word||'你的最佳')} <b>${X(best)}</b>`:''}</small><span>開始玩</span></div></a>`}).join('')+'<section id="soon"><i aria-hidden="true">?</i><div><h2>下一款準備中</h2><p>休賽季還長，小羊還在練習。</p></div></section>';
 return PLAYS.ready}).then(j=>{if(!j)return;const f=n=>(+n||0).toLocaleString();const t=document.getElementById('total');t.textContent='大家一共玩了 '+f(j.total)+' 次';t.hidden=false;document.querySelectorAll('[data-k]').forEach(e=>{const n=[e.dataset.k,...(sub[e.dataset.k]||[])].reduce((t,k)=>t+(+j[k]||0),0);if(n)e.textContent='，已玩 '+f(n)+' 次'})}).catch(()=>{document.getElementById('games').innerHTML='<p>遊戲清單沒有載入，請重新整理。</p>'});
 }
 </script>

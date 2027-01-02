@@ -1,78 +1,426 @@
 [
   {
-    "key": "start", "name": "小羊起跑",
-    "text": "五盞紅燈全滅就點，幫 Kimi 從第 6 位搶下 P1。", "time": "一場約 10 秒",
-    "img": "img/start.jpg", "alt": "五盞紅燈亮起，小羊車手在起跑格等待",
-    "url": "/kimi-start/", "preview": "https://claude.ai/artifact/RTi5gHzcSwKd6FsUXMqpec",
-    "mine": { "store": "kimi-start", "unit": "秒", "divide": 1000 },
+    "key": "start",
+    "name": "小羊起跑",
+    "text": "五盞紅燈全滅就點，幫 Kimi 從第 6 位搶下 P1。",
+    "time": "一場約 10 秒",
+    "img": "img/start.jpg",
+    "alt": "五盞紅燈亮起，小羊車手在起跑格等待",
+    "url": "/kimi-start/",
+    "preview": "https://claude.ai/artifact/RTi5gHzcSwKd6FsUXMqpec",
+    "mine": {
+      "store": "kimi-start",
+      "unit": "秒",
+      "divide": 1000
+    },
     "sheet": {
       "cols": [
-        { "k": "p", "name": "名次", "min": 1, "max": 20 },
-        { "k": "ms", "name": "反應秒數", "min": 100, "max": 9999, "divide": 1000, "blank": true },
-        { "k": "jump", "name": "偷跑", "yes": true }
+        {
+          "k": "p",
+          "name": "名次",
+          "min": 1,
+          "max": 20
+        },
+        {
+          "k": "ms",
+          "name": "反應秒數",
+          "min": 100,
+          "max": 9999,
+          "divide": 1000,
+          "blank": true
+        },
+        {
+          "k": "jump",
+          "name": "偷跑",
+          "yes": true
+        }
       ],
-      "best": ["反應秒數", "MIN"]
-    }
-  },
-  {
-    "key": "pit", "name": "小羊進站",
-    "text": "幫 12 號賽車換四顆輪胎，看你是世界冠軍車隊還是路邊輪胎行。", "time": "一場不到半分鐘",
-    "img": "img/pit.jpg", "alt": "從上方看的維修站，小羊坐在賽車裡等著換輪胎",
-    "url": "/kimi-pit/", "preview": "https://claude.ai/artifact/7Va4HXRdKz5uKo3cuWmUo3",
-    "mine": { "store": "kimi-pit", "unit": "秒", "divide": 1000 },
-    "sheet": {
-      "cols": [
-        { "k": "ms", "name": "秒數", "min": 500, "max": 600000, "divide": 1000 },
-        { "k": "lv", "name": "稱號", "list": ["世界冠軍車隊", "分站冠軍車隊", "頒獎台車隊", "積分區車隊", "中段班車隊", "路邊輪胎行", "小羊想自己下車換"] },
-        { "k": "wrong", "name": "拿錯輪胎", "min": 0, "max": 99 },
-        { "k": "miss", "name": "鎖歪", "min": 0, "max": 99 }
-      ],
-      "best": ["秒數", "MIN"]
-    }
-  },
-  {
-    "key": "grow", "name": "小羊長大了",
-    "text": "把一樣的 Kimi 合在一起，從小小孩養成世界冠軍。還有 12 層的困難關卡。", "time": "兩個關卡，一局 5 分鐘起",
-    "img": "img/grow.jpg", "alt": "箱子裡堆著印有 Kimi 照片的輪胎",
-    "url": "/kimi-grow/", "preview": "https://claude.ai/artifact/PNw8czmFjSHVbw4Fem9wVV",
-    "mine": { "store": "kimi-merge", "unit": "分" },
-    "sheet": {
-      "cols": [
-        { "k": "score", "name": "分數", "min": 0, "max": 99999 },
-        { "k": "lv", "name": "養到", "list": ["小小孩 Kimi", "卡丁車小將", "西裝小紳士", "F4 總冠軍", "F2 新星", "F1 新人", "中國站冠軍", "蒙札主場冠軍", "墨西哥封王", "世界冠軍"] },
-        { "k": "drops", "name": "丟了幾顆", "min": 0, "max": 9999 },
-        { "k": "end", "name": "玩到結束", "yes": true }
-      ],
-      "best": ["分數", "MAX"]
-    }
-  },
-  {
-    "key": "grow12", "in": "grow", "name": "小羊長大了 冠軍賽季篇",
-    "sheet": {
-      "cols": [
-        { "k": "score", "name": "分數", "min": 0, "max": 99999 },
-        { "k": "lv", "name": "拿到", "list": ["上海 F1 首勝", "鈴鹿第二勝", "邁阿密第三勝", "蒙特婁第四勝", "摩納哥第五勝", "斯帕第六勝", "蒙札第七勝", "馬德里第八勝", "奧斯丁第九勝", "墨西哥封王", "卡達第十勝", "世界冠軍獎盃"] },
-        { "k": "drops", "name": "丟了幾顆", "min": 0, "max": 9999 },
-        { "k": "end", "name": "玩到結束", "yes": true }
-      ],
-      "best": ["分數", "MAX"]
-    }
-  },
-  {
-    "key": "type", "name": "你是哪一站的 Kimi",
-    "text": "8 題生活選擇題，測出你是哪一站的 Kimi。不懂 F1 也能玩。", "time": "一次約 1 分鐘",
-    "img": "img/type.jpg", "alt": "三張測驗結果通行證，上面有 Kimi 的照片",
-    "url": "/kimi-type/", "preview": "https://claude.ai/artifact/8VZCkexdJj1Gb8ix63tJcd",
-    "sheet": {
-      "cols": [
-        { "k": "lv", "name": "測出", "list": ["上海", "鈴鹿", "邁阿密", "蒙特婁", "摩納哥", "斯帕", "蒙札", "馬德里", "奧斯丁", "墨西哥", "卡達", "頒獎典禮"] }
+      "best": [
+        "反應秒數",
+        "MIN"
       ]
     }
   },
   {
-    "key": "quiz", "name": "Kimi 知識王",
-    "text": "23 題冷知識，測測你有多懂最年輕的世界冠軍。", "time": "一輪約 10 分鐘",
-    "img": "img/quiz.jpg", "alt": "四個彩色答案選項與大大的 12",
-    "url": "/kimi-quiz-2026/", "preview": "https://gokimi12.github.io/kimi-quiz-2026/"
+    "key": "pit",
+    "name": "小羊進站",
+    "text": "幫 12 號賽車換四顆輪胎，看你是世界冠軍車隊還是路邊輪胎行。",
+    "time": "一場不到半分鐘",
+    "img": "img/pit.jpg",
+    "alt": "從上方看的維修站，小羊坐在賽車裡等著換輪胎",
+    "url": "/kimi-pit/",
+    "preview": "https://claude.ai/artifact/7Va4HXRdKz5uKo3cuWmUo3",
+    "mine": {
+      "store": "kimi-pit",
+      "unit": "秒",
+      "divide": 1000
+    },
+    "sheet": {
+      "cols": [
+        {
+          "k": "ms",
+          "name": "秒數",
+          "min": 500,
+          "max": 600000,
+          "divide": 1000
+        },
+        {
+          "k": "lv",
+          "name": "稱號",
+          "list": [
+            "世界冠軍車隊",
+            "分站冠軍車隊",
+            "頒獎台車隊",
+            "積分區車隊",
+            "中段班車隊",
+            "路邊輪胎行",
+            "小羊想自己下車換"
+          ]
+        },
+        {
+          "k": "wrong",
+          "name": "拿錯輪胎",
+          "min": 0,
+          "max": 99
+        },
+        {
+          "k": "miss",
+          "name": "鎖歪",
+          "min": 0,
+          "max": 99
+        }
+      ],
+      "best": [
+        "秒數",
+        "MIN"
+      ]
+    }
+  },
+  {
+    "key": "lap",
+    "name": "小羊計時圈",
+    "text": "16 條賽道隨你選。走線要極限，但是不要超線！每週一條比排行。",
+    "time": "一圈約 40 秒",
+    "img": "img/lap.jpg",
+    "alt": "戴墨鏡的小羊開著 12 號賽車迎面衝過來，場邊小羊舉牌加油",
+    "url": "/kimi-lap/",
+    "preview": "https://claude.ai/artifact/MeCg7Nzh68rLrKvbtPvE8G",
+    "mine": {
+      "store": "kimi-lap",
+      "word": "跑過",
+      "unit": "／16 條賽道"
+    },
+    "sheet": {
+      "cols": [
+        {
+          "k": "ms",
+          "name": "圈速",
+          "min": 25000,
+          "max": 600000,
+          "divide": 1000
+        },
+        {
+          "k": "tr",
+          "name": "賽道",
+          "list": [
+            "青草賽道",
+            "羊角賽道",
+            "雪地賽道",
+            "月光賽道",
+            "乾草賽道",
+            "薰衣草賽道",
+            "海邊賽道",
+            "楓葉賽道",
+            "青草賽道 翻轉版",
+            "羊角賽道 翻轉版",
+            "雪地賽道 翻轉版",
+            "月光賽道 翻轉版",
+            "乾草賽道 翻轉版",
+            "薰衣草賽道 翻轉版",
+            "海邊賽道 翻轉版",
+            "楓葉賽道 翻轉版"
+          ]
+        },
+        {
+          "k": "lv",
+          "name": "稱號",
+          "list": [
+            "桿位小羊",
+            "第一排小羊",
+            "Q3 小羊",
+            "Q2 小羊",
+            "Q1 小羊",
+            "觀光小羊",
+            "吃草小羊"
+          ]
+        },
+        {
+          "k": "off",
+          "name": "超線次數",
+          "min": 0,
+          "max": 99
+        }
+      ]
+    },
+    "board": {
+      "label": "計時圈 自動煞車",
+      "min": [
+        36000,
+        32000,
+        31000,
+        34000,
+        32000,
+        33000,
+        30000,
+        31000
+      ],
+      "max": 200000,
+      "divide": 1000,
+      "unit": "秒",
+      "every": 7,
+      "from": "2027-01-04",
+      "names": [
+        "青草賽道",
+        "羊角賽道",
+        "雪地賽道",
+        "月光賽道",
+        "乾草賽道",
+        "薰衣草賽道",
+        "海邊賽道",
+        "楓葉賽道"
+      ],
+      "season": 16
+    }
+  },
+  {
+    "key": "lapx",
+    "in": "lap",
+    "name": "小羊計時圈 自己煞車",
+    "sheet": {
+      "cols": [
+        {
+          "k": "ms",
+          "name": "圈速",
+          "min": 25000,
+          "max": 600000,
+          "divide": 1000
+        },
+        {
+          "k": "tr",
+          "name": "賽道",
+          "list": [
+            "青草賽道",
+            "羊角賽道",
+            "雪地賽道",
+            "月光賽道",
+            "乾草賽道",
+            "薰衣草賽道",
+            "海邊賽道",
+            "楓葉賽道",
+            "青草賽道 翻轉版",
+            "羊角賽道 翻轉版",
+            "雪地賽道 翻轉版",
+            "月光賽道 翻轉版",
+            "乾草賽道 翻轉版",
+            "薰衣草賽道 翻轉版",
+            "海邊賽道 翻轉版",
+            "楓葉賽道 翻轉版"
+          ]
+        },
+        {
+          "k": "lv",
+          "name": "稱號",
+          "list": [
+            "桿位小羊",
+            "第一排小羊",
+            "Q3 小羊",
+            "Q2 小羊",
+            "Q1 小羊",
+            "觀光小羊",
+            "吃草小羊"
+          ]
+        },
+        {
+          "k": "off",
+          "name": "超線次數",
+          "min": 0,
+          "max": 99
+        }
+      ]
+    },
+    "board": {
+      "label": "計時圈 自己煞車",
+      "min": [
+        33000,
+        31000,
+        29000,
+        32000,
+        29000,
+        31000,
+        27000,
+        29000
+      ],
+      "max": 200000,
+      "divide": 1000,
+      "unit": "秒",
+      "every": 7,
+      "from": "2027-01-04",
+      "names": [
+        "青草賽道",
+        "羊角賽道",
+        "雪地賽道",
+        "月光賽道",
+        "乾草賽道",
+        "薰衣草賽道",
+        "海邊賽道",
+        "楓葉賽道"
+      ],
+      "season": 16
+    }
+  },
+  {
+    "key": "grow",
+    "name": "小羊長大了",
+    "text": "把一樣的 Kimi 合在一起，從小小孩養成世界冠軍。還有 12 層的困難關卡。",
+    "time": "兩個關卡，一局 5 分鐘起",
+    "img": "img/grow.jpg",
+    "alt": "箱子裡堆著印有 Kimi 照片的輪胎",
+    "url": "/kimi-grow/",
+    "preview": "https://claude.ai/artifact/PNw8czmFjSHVbw4Fem9wVV",
+    "mine": {
+      "store": "kimi-merge",
+      "unit": "分"
+    },
+    "sheet": {
+      "cols": [
+        {
+          "k": "score",
+          "name": "分數",
+          "min": 0,
+          "max": 99999
+        },
+        {
+          "k": "lv",
+          "name": "養到",
+          "list": [
+            "小小孩 Kimi",
+            "卡丁車小將",
+            "西裝小紳士",
+            "F4 總冠軍",
+            "F2 新星",
+            "F1 新人",
+            "中國站冠軍",
+            "蒙札主場冠軍",
+            "墨西哥封王",
+            "世界冠軍"
+          ]
+        },
+        {
+          "k": "drops",
+          "name": "丟了幾顆",
+          "min": 0,
+          "max": 9999
+        },
+        {
+          "k": "end",
+          "name": "玩到結束",
+          "yes": true
+        }
+      ],
+      "best": [
+        "分數",
+        "MAX"
+      ]
+    }
+  },
+  {
+    "key": "grow12",
+    "in": "grow",
+    "name": "小羊長大了 冠軍賽季篇",
+    "sheet": {
+      "cols": [
+        {
+          "k": "score",
+          "name": "分數",
+          "min": 0,
+          "max": 99999
+        },
+        {
+          "k": "lv",
+          "name": "拿到",
+          "list": [
+            "上海 F1 首勝",
+            "鈴鹿第二勝",
+            "邁阿密第三勝",
+            "蒙特婁第四勝",
+            "摩納哥第五勝",
+            "斯帕第六勝",
+            "蒙札第七勝",
+            "馬德里第八勝",
+            "奧斯丁第九勝",
+            "墨西哥封王",
+            "卡達第十勝",
+            "世界冠軍獎盃"
+          ]
+        },
+        {
+          "k": "drops",
+          "name": "丟了幾顆",
+          "min": 0,
+          "max": 9999
+        },
+        {
+          "k": "end",
+          "name": "玩到結束",
+          "yes": true
+        }
+      ],
+      "best": [
+        "分數",
+        "MAX"
+      ]
+    }
+  },
+  {
+    "key": "type",
+    "name": "你是哪一站的 Kimi",
+    "text": "8 題生活選擇題，測出你是哪一站的 Kimi。不懂 F1 也能玩。",
+    "time": "一次約 1 分鐘",
+    "img": "img/type.jpg",
+    "alt": "三張測驗結果通行證，上面有 Kimi 的照片",
+    "url": "/kimi-type/",
+    "preview": "https://claude.ai/artifact/8VZCkexdJj1Gb8ix63tJcd",
+    "sheet": {
+      "cols": [
+        {
+          "k": "lv",
+          "name": "測出",
+          "list": [
+            "上海",
+            "鈴鹿",
+            "邁阿密",
+            "蒙特婁",
+            "摩納哥",
+            "斯帕",
+            "蒙札",
+            "馬德里",
+            "奧斯丁",
+            "墨西哥",
+            "卡達",
+            "頒獎典禮"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "quiz",
+    "name": "Kimi 知識王",
+    "text": "23 題冷知識，測測你有多懂最年輕的世界冠軍。",
+    "time": "一輪約 10 分鐘",
+    "img": "img/quiz.jpg",
+    "alt": "四個彩色答案選項與大大的 12",
+    "url": "/kimi-quiz-2026/",
+    "preview": "https://gokimi12.github.io/kimi-quiz-2026/"
   }
 ]
